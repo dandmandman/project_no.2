@@ -3,42 +3,312 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Burger menu – choose your favourite burger and add it to the cart."
+    />
     <title>Burger Menu</title>
-    <link rel="stylesheet" href="https://necolas.github.io/normalize.css/8.0.1/normalize.css"/>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400..700&family=Inter:wght@400..700&display=swap" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400..700&family=Inter:wght@400..700&display=swap"
+    />
+    <link rel="stylesheet" href="normalize.css" />
+    <link rel="stylesheet" href="reset.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="page">
-    <header class="bar">
-      <nav class="nav">
-        <a href="#">Home</a>
-        <a href="#" class="active">Products</a>
-        <a href="#">Recipes</a>
-        <a href="#">About</a>
-      </nav>
-    </header>
-    <main class="products">
-      <article class="card featured">
-        <img src="bg/classic.svg" alt="classic" />
-      </article>
-      <article class="card">
-        <img src="bg/double.svg" alt="double" />
-      </article>
-      <article class="card">
-        <img src="bg/green.svg" alt="green" />
-      </article>
-      <article class="card">
-        <img src="bg/chili.svg" alt="chili" />
-      </article>
-      <article class="card">
-        <img src="bg/healthy.svg" alt="healthy" />
-      </article>
-    </main>
+      <aside class="sidebar">
+        <button class="icon-btn" type="button" aria-label="Search">
+          <img
+            src="icons/search_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
+            alt=""
+          />
+        </button>
+        <button
+          class="icon-btn icon-btn--active"
+          type="button"
+          aria-label="Menu"
+        >
+          <img src="icons/four-dots-square-svgrepo-com.svg" alt="" />
+        </button>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <nav class="nav">
+            <ul class="nav__list">
+              <li><a href="#" class="nav__link">Home</a></li>
+              <li>
+                <a href="#" class="nav__link nav__link--active">Products</a>
+              </li>
+              <li><a href="#" class="nav__link">Recipes</a></li>
+              <li><a href="#" class="nav__link">About</a></li>
+            </ul>
+          </nav>
+          <div class="auth">
+            <a href="#" class="btn btn--login">Log in</a>
+            <a href="#" class="btn btn--signup">Sign up</a>
+          </div>
+        </header>
+
+        <main class="products">
+          <article class="card card--featured">
+            <div class="dots">
+              <span class="dot dot--active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <img
+              class="card__img"
+              src="bg/classic.svg"
+              alt="Classic burger with beef patty, bacon, cheddar, onion, tomato and lettuce"
+            />
+            <div class="card__body">
+              <div class="card__heading">
+                <h1 class="card__title">Classic Burger</h1>
+                <p class="kcal"><span class="kcal__value">472</span> kcal</p>
+              </div>
+              <ul class="chips">
+                <li class="chip">Fat – <strong>26 g</strong></li>
+                <li class="chip">Saturates – <strong>10 g</strong></li>
+                <li class="chip">Sugars – <strong>18 g</strong></li>
+                <li class="chip">Salt – <strong>1 g</strong></li>
+              </ul>
+              <p class="card__desc">
+                The classic burger is an all-time BBQ favourite. Juicy beef
+                patties with crispy bacon, cheddar, onion, tomato and fresh
+                lettuce, all tucked into a toasted sesame bun.
+              </p>
+              <div class="card__footer">
+                <div class="qty">
+                  <button class="qty__btn" type="button" aria-label="Decrease">
+                    −
+                  </button>
+                  <span class="qty__value">0</span>
+                  <button
+                    class="qty__btn qty__btn--plus"
+                    type="button"
+                    aria-label="Increase"
+                  >
+                    +
+                  </button>
+                </div>
+                <p class="price">$16</p>
+                <button class="cart-btn" type="button">
+                  <img src="icons/cart.svg" alt="" />
+                  <span class="cart-btn__text">Add to Cart</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <section class="products__list">
+            <article class="card card--small">
+              <div class="dots">
+                <span class="dot dot--active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <img
+                class="card__img"
+                src="bg/double.svg"
+                alt="Double burger with two beef patties and double cheddar"
+              />
+              <div class="card__body">
+                <div class="card__heading">
+                  <h3 class="card__title">Double Burger</h3>
+                  <p class="kcal"><span class="kcal__value">326</span> kcal</p>
+                </div>
+                <p class="card__desc">
+                  Two beef patties, double cheddar, tomato and crisp lettuce.
+                </p>
+                <div class="card__footer">
+                  <div class="qty">
+                    <button
+                      class="qty__btn"
+                      type="button"
+                      aria-label="Decrease"
+                    >
+                      −
+                    </button>
+                    <span class="qty__value">0</span>
+                    <button
+                      class="qty__btn qty__btn--plus"
+                      type="button"
+                      aria-label="Increase"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <p class="price">$18</p>
+                  <button
+                    class="cart-btn"
+                    type="button"
+                    aria-label="Add to cart"
+                  >
+                    <img src="icons/cart.svg" alt="" />
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card--small">
+              <div class="dots">
+                <span class="dot dot--active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <img
+                class="card__img"
+                src="bg/green.svg"
+                alt="Green burger in a spinach bun with crispy chicken"
+              />
+              <div class="card__body">
+                <div class="card__heading">
+                  <h3 class="card__title">Green Burger</h3>
+                  <p class="kcal"><span class="kcal__value">218</span> kcal</p>
+                </div>
+                <p class="card__desc">
+                  Spinach bun, crispy chicken, fresh herbs and lemon mayo.
+                </p>
+                <div class="card__footer">
+                  <div class="qty">
+                    <button
+                      class="qty__btn"
+                      type="button"
+                      aria-label="Decrease"
+                    >
+                      −
+                    </button>
+                    <span class="qty__value">0</span>
+                    <button
+                      class="qty__btn qty__btn--plus"
+                      type="button"
+                      aria-label="Increase"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <p class="price">$20</p>
+                  <button
+                    class="cart-btn"
+                    type="button"
+                    aria-label="Add to cart"
+                  >
+                    <img src="icons/cart.svg" alt="" />
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card--small">
+              <div class="dots">
+                <span class="dot dot--active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <img
+                class="card__img"
+                src="bg/chili.svg"
+                alt="Taj chili burger in a beetroot bun with spicy beef"
+              />
+              <div class="card__body">
+                <div class="card__heading">
+                  <h3 class="card__title">Taj Chili Burger</h3>
+                  <p class="kcal"><span class="kcal__value">280</span> kcal</p>
+                </div>
+                <p class="card__desc">
+                  Beetroot bun, spicy beef, pickled onion and mango chili sauce.
+                </p>
+                <div class="card__footer">
+                  <div class="qty">
+                    <button
+                      class="qty__btn"
+                      type="button"
+                      aria-label="Decrease"
+                    >
+                      −
+                    </button>
+                    <span class="qty__value">0</span>
+                    <button
+                      class="qty__btn qty__btn--plus"
+                      type="button"
+                      aria-label="Increase"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <p class="price">$22</p>
+                  <button
+                    class="cart-btn"
+                    type="button"
+                    aria-label="Add to cart"
+                  >
+                    <img src="icons/cart.svg" alt="" />
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card--small">
+              <div class="dots">
+                <span class="dot dot--active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <img
+                class="card__img"
+                src="bg/healthy.svg"
+                alt="Healthy burger with grilled chicken, avocado sauce and spinach"
+              />
+              <div class="card__body">
+                <div class="card__heading">
+                  <h3 class="card__title">Healthy Burger</h3>
+                  <p class="kcal"><span class="kcal__value">312</span> kcal</p>
+                </div>
+                <p class="card__desc">
+                  Grilled chicken, avocado sauce, tomato and baby spinach.
+                </p>
+                <div class="card__footer">
+                  <div class="qty">
+                    <button
+                      class="qty__btn"
+                      type="button"
+                      aria-label="Decrease"
+                    >
+                      −
+                    </button>
+                    <span class="qty__value">0</span>
+                    <button
+                      class="qty__btn qty__btn--plus"
+                      type="button"
+                      aria-label="Increase"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <p class="price">$14</p>
+                  <button
+                    class="cart-btn"
+                    type="button"
+                    aria-label="Add to cart"
+                  >
+                    <img src="icons/cart.svg" alt="" />
+                  </button>
+                </div>
+              </div>
+            </article>
+          </section>
+        </main>
+      </div>
     </div>
   </body>
-   <aside class="sidebar">
-<button class="search-btn"><img src="icons/search_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg" alt=""></button>
-<button class="menu-btn"><img src="icons/four-dots-square-svgrepo-com.svg" alt=""></button>
-    </aside>
 </html>
